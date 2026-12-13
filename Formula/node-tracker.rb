@@ -1,28 +1,28 @@
 class NodeTracker < Formula
   desc "Telegram alerts when a Bitcoin node falls behind the chain tip"
   homepage "https://github.com/al-maisan/node-tracker"
-  version "1.7.0"
+  version "1.8.0"
   license "GPL-3.0-only"
 
   on_macos do
     on_arm do
-      url "https://github.com/al-maisan/node-tracker/releases/download/v1.7.0/node-tracker_1.7.0_darwin_arm64.tar.gz"
-      sha256 "2b4cc52c01d9f9660c956024b362e5ef1761b680ffb3312bbfc8d7f7ee15f845"
+      url "https://github.com/al-maisan/node-tracker/releases/download/v1.8.0/node-tracker_1.8.0_darwin_arm64.tar.gz"
+      sha256 "959235c251613045338f3ce8bb1d97dce23a75582e87359ac5feacd79391ac54"
     end
     on_intel do
-      url "https://github.com/al-maisan/node-tracker/releases/download/v1.7.0/node-tracker_1.7.0_darwin_amd64.tar.gz"
-      sha256 "bad9ee9bd5f0ec8b7ca7c02ac54de8ad30646646278a3b923d6be7a160004114"
+      url "https://github.com/al-maisan/node-tracker/releases/download/v1.8.0/node-tracker_1.8.0_darwin_amd64.tar.gz"
+      sha256 "6b409bb5bd09eb7f5c075bc07416d949cd72577c5890da324f257a98d11c5041"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/al-maisan/node-tracker/releases/download/v1.7.0/node-tracker_1.7.0_linux_arm64.tar.gz"
-      sha256 "4dee7c8c9acd582e5d539fea2c9c02969137f3c3abf153001dc0014a259618ca"
+      url "https://github.com/al-maisan/node-tracker/releases/download/v1.8.0/node-tracker_1.8.0_linux_arm64.tar.gz"
+      sha256 "51bfb92f73604048f8a0503942802e0f051f6668c1cbbde95eb103751db27063"
     end
     on_intel do
-      url "https://github.com/al-maisan/node-tracker/releases/download/v1.7.0/node-tracker_1.7.0_linux_amd64.tar.gz"
-      sha256 "a180ff5273b3ebe94ef3cae8a7977730dd70df52e5da2ef305a752098adf3ca8"
+      url "https://github.com/al-maisan/node-tracker/releases/download/v1.8.0/node-tracker_1.8.0_linux_amd64.tar.gz"
+      sha256 "ff057789030f8886fbaa874ca996bb730d72ae80639a7255a9ba5dbe3dfe0bc4"
     end
   end
 
