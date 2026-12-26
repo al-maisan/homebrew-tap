@@ -2,7 +2,7 @@
 
 [Homebrew](https://brew.sh) formulae for [gmt-mail](https://github.com/al-maisan/gmt-mail) and [node-tracker](https://github.com/al-maisan/node-tracker), for macOS and Linux.
 
-A tap is a third-party formula repository. With this one you install, upgrade and remove both tools with the usual `brew` commands. Every download is checked against a SHA-256 checksum stored in the formula.
+A tap is a third-party formula repository. With this one you install, upgrade and remove both tools with the usual `brew` commands. Each release download (source archive or binary) is checked against a SHA-256 checksum stored in the formula; see [Integrity](#integrity) for what is not.
 
 ## Formulae
 
@@ -61,7 +61,7 @@ The node-tracker formula defines a service (`node-tracker run`, restarted if it 
 brew services start node-tracker
 ```
 
-It logs to `$(brew --prefix)/var/log/node-tracker.log`. Write the config first: see [node-tracker's install guide](https://github.com/al-maisan/node-tracker/blob/main/docs/install.md#macos-and-linux-homebrew).
+It logs to `$(brew --prefix)/var/log/node-tracker.log`. On Linux, also run `loginctl enable-linger`, or the service stops when you log out. Write the config first: see [node-tracker's install guide](https://github.com/al-maisan/node-tracker/blob/main/docs/install.md#macos-and-linux-homebrew).
 
 ## Upgrade
 
@@ -72,6 +72,12 @@ brew upgrade al-maisan/tap/node-tracker
 ```
 
 `brew update` fetches the newest formulae. `brew upgrade` with no name upgrades these two together with everything else.
+
+A `--HEAD` install of gmt-mail does not move with these. To rebuild it from the newest `master` commit:
+
+```sh
+brew upgrade --fetch-HEAD al-maisan/tap/gmt-mail
+```
 
 ## Uninstall
 
@@ -108,9 +114,11 @@ Do not edit `Formula/node-tracker.rb` by hand: the next release overwrites it. C
 
 ## Integrity
 
-- **Checksums.** Each formula stores the SHA-256 of every file it downloads. Homebrew checks the download against it and stops on a mismatch.
+- **Checksums.** Each formula stores the SHA-256 of each release download (gmt-mail's source archive, node-tracker's binary archives). Homebrew checks the download against it and stops on a mismatch.
 - **gmt-mail.** The checksum is that of GitHub's source archive of the release tag, taken when the formula is bumped. The tag is signed with the release key, but neither the bump nor Homebrew checks that signature.
 - **node-tracker.** The checksums come from the release's `SHA256SUMS` file. The bump script first checks that this file is signed by the release key (`SHA256SUMS.asc`) and stops if it is not.
+- **Go modules (gmt-mail).** `go build` downloads gmt-mail's dependencies during the install. The formula has no checksums for them; Go checks them against the `go.sum` file in the source archive.
+- **`--HEAD` (gmt-mail).** `brew install --HEAD` clones the `master` branch with git. Nothing checks it against a checksum or a signature.
 - **No signature check at install time.** The formulae carry checksums, not signatures, so with `brew install` you trust the checksums in this repo. To check a node-tracker download against the release key yourself, see ["Verify a download"](https://github.com/al-maisan/node-tracker/blob/main/docs/install.md#verify-a-download).
 
 ## Troubleshooting
